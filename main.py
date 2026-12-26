@@ -20,6 +20,8 @@ def verify(note):
         raise ValueError(f"note runs {len(note)} chars; limit {MAX_CHARS}")
     if "\n" in note:
         raise ValueError("the note is one line, as filed")
+    if "snooze" not in note:
+        raise ValueError("the note must account for the snoozes")
     return note
 
 
